@@ -16,6 +16,8 @@ jobs:
         run: mkdir -p www && (cp index.html www/index.html || cp Plexia.html www/index.html)
       - run: npm install
       - run: npx cap add android
+      - name: Add mic and camera permissions
+        run: sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/><application#' android/app/src/main/AndroidManifest.xml
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
