@@ -67,3 +67,29 @@ jobs:
         with:
           name: plexia-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Crash test on emulator
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb logcat -c
+            adb shell monkey -p com.adarsh.plexia -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb logcat -d > full-log.txt
+            grep -iE "FATAL|AndroidRuntime|Caused by|FirebaseApp|Capacitor" full-log.txt | head -80 || true
+      - name: Upload crash log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crash-log
+          path: full-log.txt
+          if-no-files-found: ignore
