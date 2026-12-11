@@ -1,5 +1,12 @@
 {
   "appId": "com.adarsh.plexia",
   "appName": "Plexia",
-  "webDir": "www"
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    }
+  }
 }
