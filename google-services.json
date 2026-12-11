@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "616540952240",
+    "project_id": "plexia-official",
+    "storage_bucket": "plexia-official.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:616540952240:android:20d2acdfc6c2cc4ff54d75",
+        "android_client_info": {
+          "package_name": "com.adarsh.plexia"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "616540952240-ep54omcd9ilncqahljce5vf93j4tl8bm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.adarsh.plexia",
+            "certificate_hash": "1cdfa8f53d9e50a4fcb4a57238e6f03ace5aafe7"
+          }
+        },
+        {
+          "client_id": "616540952240-1d7m1to1sgo9j1srkdcefg2qnjud55ko.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkYebMYuIGVxM7pEbsbjNLoRxrkGWgAdk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "616540952240-1d7m1to1sgo9j1srkdcefg2qnjud55ko.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
