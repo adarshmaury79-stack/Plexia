@@ -54,6 +54,9 @@ jobs:
           grep -n "play-services-auth" android/app/build.gradle
           sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/><application#' android/app/src/main/AndroidManifest.xml
           mkdir -p ~/.android && cp plexia-debug.keystore ~/.android/debug.keystore
+          cp plexia-debug.keystore android/app/plexia-debug.keystore
+          sed -i '0,/^android {/s//android {\n    signingConfigs {\n        debug {\n            storeFile file("plexia-debug.keystore")\n            storePassword "android"\n            keyAlias "androiddebugkey"\n            keyPassword "android"\n        }\n    }/' android/app/build.gradle
+          grep -n -A8 "signingConfigs" android/app/build.gradle
           python3 -c "import PIL" 2>/dev/null || python3 -m pip install --user pillow || python3 -m pip install --user --break-system-packages pillow
           python3 - <<'PY'
           import glob, os
@@ -98,8 +101,11 @@ jobs:
           echo "== APK SIGNING SHA-1 =="; keytool -printcert -jarfile $APK | grep -E "SHA1|SHA-1"
           echo "== WEB CLIENT ID INSIDE APK =="; $AAPT2 dump resources $APK | grep -A2 "string/default_web_client_id" | head -6
           echo "== SHA-1 IN google-services.json =="; grep -o '"certificate_hash": *"[0-9a-f]*"' google-services.json
-      - name: Signing SHA-1 (add this in Firebase console)
-        run: keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|SHA-1"
+      - name: Check APK signing SHA-1
+        run: |
+          SHA=$(keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1" | sed 's/.*SHA1: *//')
+          echo "APK SHA-1: $SHA"
+          test "$SHA" = "1C:DF:A8:F5:3D:9E:50:A4:FC:B4:A5:72:38:E6:F0:3A:CE:5A:AF:E7" || { echo "::error::APK is signed with $SHA, which is NOT the SHA-1 added in Firebase"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: plexia-apk
